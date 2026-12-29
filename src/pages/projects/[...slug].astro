@@ -81,8 +81,13 @@ const schema = {
 
           <ul class="mt-8 flex flex-wrap gap-2">
             {data.tags.map((tag) => (
-              <li class="rounded-md border border-border bg-surface px-2.5 py-1 font-mono text-step-s">
-                {tag}
+              <li>
+                <a
+                  href={`/tech/${tag.toLowerCase()}`}
+                  class="inline-flex min-h-11 items-center rounded-md border border-border bg-surface px-2.5 font-mono text-step-s transition-colors hover:border-accent hover:text-accent-text"
+                >
+                  {tag}
+                </a>
               </li>
             ))}
           </ul>

@@ -1,0 +1,64 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Container from '../../components/primitives/Container.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import { groupByTech, techSlug } from '../../lib/tech';
+
+export async function getStaticPaths() {
+  const groups = groupByTech(await getCollection('projects'));
+  return [...groups].map(([tag, projects]) => ({
+    params: { slug: techSlug(tag) },
+    props: { tag, projects },
+  }));
+}
+
+const { tag, projects } = Astro.props;
+---
+
+<Base
+  title={`${tag} projects — Madasamy Muthukumar`}
+  description={`Projects built with ${tag}.`}
+  image={`/og/tech-${techSlug(tag)}.png`}
+>
+  <Nav />
+
+  <main id="content">
+    <div style="padding-block: clamp(3rem, 8vw, 5rem) var(--spacing-section);">
+      <Container>
+        <a
+          href="/#work"
+          class="inline-flex min-h-11 items-center font-mono text-step-s text-muted transition-colors hover:text-accent-text"
+        >
+          ← Back to work
+        </a>
+
+        <h1 class="mt-8 text-step-4 font-semibold">Built with {tag}</h1>
+        <p class="mt-4 font-mono text-step-s text-muted">
+          {projects.length} projects
+        </p>
+
+        <ul class="mt-10">
+          {projects.map(({ id, data }) => (
+            <li class="border-t border-border py-6">
+              <h2 class="text-step-1 font-semibold">
+                <a
+                  href={`/projects/${id}`}
+                  class="inline-flex min-h-11 items-center transition-colors hover:text-accent-text"
+                >
+                  {data.title}
+                </a>
+              </h2>
+              <p class="mt-1 max-w-[var(--measure)] text-step-0 text-muted">
+                {data.summary}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </Container>
+    </div>
+  </main>
+
+  <Footer />
+</Base>
