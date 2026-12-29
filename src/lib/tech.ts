@@ -4,7 +4,7 @@ type Project = CollectionEntry<'projects'>;
 
 /** URL segment for a technology page, e.g. /tech/react. */
 export function techSlug(tag: string) {
-  return tag.toLowerCase();
+  return tag.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 }
 
 /** Every technology with the projects that use it, newest project first. */

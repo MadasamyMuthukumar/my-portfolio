@@ -83,7 +83,7 @@ const schema = {
             {data.tags.map((tag) => (
               <li>
                 <a
-                  href={`/tech/${tag.toLowerCase()}`}
+                  href={`/tech/${tag.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
                   class="inline-flex min-h-11 items-center rounded-md border border-border bg-surface px-2.5 font-mono text-step-s transition-colors hover:border-accent hover:text-accent-text"
                 >
                   {tag}
